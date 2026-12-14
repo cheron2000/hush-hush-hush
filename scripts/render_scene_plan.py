@@ -100,8 +100,8 @@ def animate_character(command):
         raise ValueError("Unsupported animation action")
     if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int):
         raise ValueError("Animation frames must be integers")
-    if start < 1 or end <= start or end > bpy.context.scene.frame_end:
-        raise ValueError("Animation frame interval is outside the scene")
+    if start < 1 or end <= start or end > 5400:
+        raise ValueError("Animation frame interval is outside supported bounds")
 
     character = CHARACTERS[character_id]
     if action == "walk":
@@ -189,6 +189,11 @@ def execute_manifest(commands, output):
         "set_lighting",
         "render",
     ]
+    render_commands = [command for command in commands if isinstance(command, dict) and command.get("op") == "render"]
+    if len(render_commands) != 1:
+        raise ValueError("Manifest must contain exactly one render command")
+    configure_render(render_commands[0], output)
+
     seen_render = False
     for command in commands:
         if not isinstance(command, dict) or not isinstance(command.get("op"), str):
@@ -207,7 +212,6 @@ def execute_manifest(commands, output):
         elif op == "set_lighting":
             set_lighting(command.get("preset"))
         elif op == "render":
-            configure_render(command, output)
             seen_render = True
     if not seen_render:
         raise ValueError("Manifest is missing the render command")
