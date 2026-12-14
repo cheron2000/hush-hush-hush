@@ -58,6 +58,17 @@ def test_scene_plan_rejects_actions_outside_duration():
         )
 
 
+
+def test_scene_plan_rejects_non_finite_coordinates():
+    with pytest.raises(ValidationError):
+        ScenePlan(
+            title="Non-finite position",
+            duration_seconds=10,
+            characters=[
+                {"character_id": "king", "role": "king", "position": [float("nan"), 0, 0]}
+            ],
+        )
+
 def test_scene_plan_rejects_duplicate_character_ids():
     with pytest.raises(ValidationError):
         ScenePlan(
