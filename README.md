@@ -1,18 +1,60 @@
 # AI Video Studio
 
-Python-first automated cinematic video production using cloud AI, Blender, and FFmpeg.
-
-## POC-01
-
-Generate a 10–15 second Roblox-inspired medieval cinematic scene from a structured story prompt.
+Automated cinematic video production using cloud AI, Blender, and FFmpeg.
 
 ## Architecture
 
-- FastAPI backend and job tracking
-- Provider-neutral cloud LLM and TTS interfaces
+- FastAPI backend and SQLite job persistence
+- Provider-neutral cloud LLM and TTS adapters (implementation in progress)
 - Validated story and scene contracts
-- Procedural Blender assets and reusable animation primitives
-- Headless Blender rendering
-- FFmpeg composition
+- Hybrid asset strategy: reusable Blender assets plus procedural geometry
+- Headless Blender scene construction and rendering
+- FFmpeg post-production
 
-See the implementation plan in this repository as the project evolves.
+## POC-01
+
+Generate a 10–15 second Roblox-inspired medieval cinematic scene from a story prompt.
+
+### Current foundation
+
+- [x] Repository initialized
+- [x] FastAPI health endpoint
+- [x] Project creation and job lookup API
+- [x] SQLite job persistence
+- [x] Job state transition rules
+- [x] Pydantic request validation
+- [x] Headless Blender smoke-test script
+- [ ] Cloud LLM integration
+- [ ] Scriptwriter and director
+- [ ] Roblox-style king and guard assets
+- [ ] Animation and camera engine
+- [ ] Cloud TTS
+- [ ] FFmpeg composition and final MP4
+
+## Setup
+
+Requires Python 3.11+, Blender with Eevee Next, and FFmpeg.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --reload
+```
+
+API docs: http://127.0.0.1:8000/docs
+
+## Blender smoke test
+
+```powershell
+blender --background --python scripts/smoke_test.py -- --output outputs/blender_smoke.png
+```
+
+## Tests
+
+```powershell
+pytest
+```
+
+The API currently persists jobs but does not yet execute the production pipeline. The worker and AI integrations are the next implementation slice.
