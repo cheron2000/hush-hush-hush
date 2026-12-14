@@ -157,7 +157,7 @@ def keyframe_walk(character, start, end, stride=0.18):
         for frame in range(start, end + 1, 6):
             obj.rotation_euler.x = math.sin((frame - start) * 0.75 + phase) * stride
             obj.keyframe_insert(data_path="rotation_euler", frame=frame)
-    root.location.y = 1.2
+    root.location.y = initial_y + 1.2
     root.keyframe_insert(data_path="location", frame=end)
 
 
