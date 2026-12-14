@@ -148,7 +148,8 @@ def build_throne_room(mats):
 
 def keyframe_walk(character, start, end, stride=0.18):
     root = character["root"]
-    for frame, y in ((start, 0.0), (end, 1.2)):
+    initial_y = root.location.y
+    for frame, y in ((start, initial_y), (end, initial_y + 1.2)):
         root.location.y = y
         root.keyframe_insert(data_path="location", frame=frame)
     for key, phase in (("left_leg", 0), ("right_leg", math.pi)):
