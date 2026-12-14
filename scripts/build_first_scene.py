@@ -157,13 +157,14 @@ def keyframe_walk(character, start, end, stride=0.18):
         for frame in range(start, end + 1, 6):
             obj.rotation_euler.x = math.sin((frame - start) * 0.75 + phase) * stride
             obj.keyframe_insert(data_path="rotation_euler", frame=frame)
-    root.location.y = 1.2
+    root.location.y = initial_y + 1.2
     root.keyframe_insert(data_path="location", frame=end)
 
 
 def keyframe_point(character, start, end):
     arm = character["right_arm"]
-    for frame, angle in ((start, 0.0), (start + 8, math.radians(-68)), (end, math.radians(-68))):
+    gesture_frame = min(start + 8, end)
+    for frame, angle in ((start, 0.0), (gesture_frame, math.radians(-68)), (end, math.radians(-68))):
         arm.rotation_euler.x = angle
         arm.keyframe_insert(data_path="rotation_euler", frame=frame)
 
