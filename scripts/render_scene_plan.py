@@ -181,14 +181,19 @@ def configure_render(command, output):
 def execute_manifest(commands, output):
     if not isinstance(commands, list) or not 1 <= len(commands) <= 100:
         raise ValueError("Manifest must contain between 1 and 100 commands")
-    expected_order = [
-        "build_environment",
-        "create_character",
-        "animate_character",
-        "set_camera",
-        "set_lighting",
-        "render",
-    ]
+    expected_keys = {
+        "build_environment": {"op", "environment"},
+        "create_character": {"op", "character_id", "role", "position"},
+        "animate_character": {"op", "character_id", "action", "start_frame", "end_frame"},
+        "set_camera": {"op", "preset"},
+        "set_lighting": {"op", "preset"},
+        "render": {"op", "duration_frames", "fps", "resolution"},
+    }
+    if commands[0].get("op") != "build_environment" or commands[-1].get("op") != "render":
+        raise ValueError("Manifest must start with environment setup and end with render")
+    for required_op in ("build_environment", "set_camera", "set_lighting", "render"):
+        if sum(command.get("op") == required_op for command in commands if isinstance(command, dict)) != 1:
+            raise ValueError(f"Manifest must contain exactly one {required_op} command")
     render_commands = [command for command in commands if isinstance(command, dict) and command.get("op") == "render"]
     if len(render_commands) != 1:
         raise ValueError("Manifest must contain exactly one render command")
@@ -199,8 +204,10 @@ def execute_manifest(commands, output):
         if not isinstance(command, dict) or not isinstance(command.get("op"), str):
             raise ValueError("Each command must be an object with an op")
         op = command["op"]
-        if op not in expected_order or seen_render:
+        if op not in expected_keys or seen_render:
             raise ValueError("Unknown operation or command after render")
+        if set(command) != expected_keys[op]:
+            raise ValueError(f"Unexpected or missing fields for {op}")
         if op == "build_environment":
             build_environment(command.get("environment"))
         elif op == "create_character":
