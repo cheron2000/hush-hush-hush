@@ -100,8 +100,8 @@ def animate_character(command):
         raise ValueError("Unsupported animation action")
     if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int):
         raise ValueError("Animation frames must be integers")
-    if start < 1 or end <= start or end > 5400:
-        raise ValueError("Animation frame interval is outside supported bounds")
+    if start < 1 or end <= start or end > bpy.context.scene.frame_end:
+        raise ValueError("Animation frame interval is outside the scene")
 
     character = CHARACTERS[character_id]
     if action == "walk":
