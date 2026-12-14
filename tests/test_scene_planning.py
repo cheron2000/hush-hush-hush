@@ -99,7 +99,7 @@ def test_compiler_converts_seconds_to_one_based_frames():
     walk = next(command for command in commands if command.get("action") == "walk")
 
     assert walk["start_frame"] == 1
-    assert walk["end_frame"] == round(4.2 * plan.fps) + 1 or walk["end_frame"] > 1
+    assert walk["end_frame"] == round(4.0 * plan.fps) + 1
 
 
 def test_blender_executor_is_valid_python_without_dynamic_execution():
