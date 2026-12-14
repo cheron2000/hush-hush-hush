@@ -189,6 +189,8 @@ def execute_manifest(commands, output):
         "set_lighting": {"op", "preset"},
         "render": {"op", "duration_frames", "fps", "resolution"},
     }
+    if any(not isinstance(command, dict) for command in commands):
+        raise ValueError("Every manifest command must be an object")
     if commands[0].get("op") != "build_environment" or commands[-1].get("op") != "render":
         raise ValueError("Manifest must start with environment setup and end with render")
     for required_op in ("build_environment", "set_camera", "set_lighting", "render"):
