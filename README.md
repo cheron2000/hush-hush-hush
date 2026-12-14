@@ -58,3 +58,14 @@ pytest
 ```
 
 The API currently persists jobs but does not yet execute the production pipeline. The worker and AI integrations are the next implementation slice.
+
+## Deterministic AI Director and scene compiler
+
+The first planning milestone uses a deterministic mock director; it does not call an external AI provider.
+
+```powershell
+python scripts/compile_mock_scene.py --prompt "A royal guard confronts the king" --seconds 12 --output outputs/king_scene.json
+blender --background --python scripts/render_scene_plan.py -- --plan outputs/king_scene.json --output outputs/king_scene.mp4
+```
+
+The backend validates a versioned `ScenePlan`, compiles it into a data-only JSON command manifest, and the Blender executor maps a fixed allowlist of commands to existing procedural scene helpers. The manifest is not executable Python. See [the Phase 1/2 design notes](docs/AI-DIRECTOR-AND-SCENE-COMPILER.md) for supported fields, boundaries, and limitations.
