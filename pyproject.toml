@@ -1,0 +1,15 @@
+[project]
+name = "ai-video-studio"
+version = "0.1.0"
+description = "Cloud-AI orchestrated Blender cinematic video production"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

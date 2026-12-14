@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+video_studio.db
+jobs/
+outputs/
+renders/
+*.blend1
+.DS_Store
